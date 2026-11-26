@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-faith="english">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Room Hisab</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Yatra+One&family=Amiri:wght@400;700&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF2F1;--card:#fff;--ink:#0E1A1F;--mute:#5E6F74;--line:#D3DDDB;--acc:#D9480F;--accT:#fff;--pos:#0B7A4B;--neg:#C2255C;--chip:#E3EBEA;--disp:'Bricolage Grotesque',sans-serif;--body:'DM Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C171B;--card:#14252B;--ink:#EAF1F0;--mute:#8CA2A8;--line:#233840;--acc:#FFB627;--accT:#1A1200;--pos:#4ADE9C;--neg:#FF7AA8;--chip:#1C323A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C171B;--card:#14252B;--ink:#EAF1F0;--mute:#8CA2A8;--line:#233840;--acc:#FFB627;--accT:#1A1200;--pos:#4ADE9C;--neg:#FF7AA8;--chip:#1C323A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{line-height:1.5;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));min-height:100vh}
+h1,h2,.big{font-family:var(--disp);margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 10px}
+header h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.mn{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+.mn button{border:0;background:none;color:var(--ink);font-size:18px;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.mn span{font-weight:700;font-size:14px;min-width:78px;text-align:center}
+.hero{background:var(--hero,var(--acc));color:var(--accT);border-radius:26px;padding:22px 20px;margin:8px 0 18px;position:relative;overflow:hidden}
+.wm{position:absolute;right:16px;top:4px;font-size:92px;opacity:.2;line-height:1;pointer-events:none;font-family:var(--disp)}
+.strip{height:8px;border-radius:0 0 10px 10px;background:var(--strip)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0 0}
+.greet{font-family:var(--disp);font-size:16px;color:var(--mute)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:var(--ink);font:700 13px var(--body);padding:6px 12px;border-radius:99px;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--accT)}
+.fx{border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 12.5px var(--body);padding:8px 13px;border-radius:99px;cursor:pointer;white-space:nowrap}
+h1,h2,.big,.fab,.av,.amtin,.greet,.wm{font-synthesis:none}
+.hero small{opacity:.8;font-size:14px}
+.big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 8px}
+.hero p{margin:0;font-size:14px;opacity:.85}
+h2{font-size:17px;font-weight:700;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:var(--disp);color:#0E1A1F;flex:none}
+.grow{flex:1;min-width:0}
+.grow b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow span{font-size:12.5px;color:var(--mute)}
+.amt{font-weight:700;font-size:15px;text-align:end}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.pay{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pay:last-child{border:0}
+.pay input{width:22px;height:22px;accent-color:var(--acc)}
+.pay.done .grow b{text-decoration:line-through;color:var(--mute)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;background:var(--ink);color:var(--bg);font:700 15px var(--body);padding:14px;border-radius:14px;margin-top:12px;cursor:pointer}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:26px 10px;font-size:14px;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;border:0;color:var(--mute);font:600 12px var(--body);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 18px;cursor:pointer}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:var(--ink)}
+nav button.on i{filter:none}
+.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:var(--acc);color:var(--accT);border:0;border-radius:99px;padding:14px 22px;font:800 15px var(--disp);box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:6;cursor:pointer}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;margin:0 auto;border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.amtin{width:100%;border:0;background:none;color:var(--ink);font:800 44px var(--disp);outline:none;padding:0}
+label{display:block;font-size:13px;color:var(--mute);margin:16px 0 8px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:9px 14px;border-radius:99px;font:500 14px var(--body);cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:700}
+input.t{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;border-radius:12px;font:500 15px var(--body)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.del{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;padding:6px}
+.day{font-size:12.5px;color:var(--mute);margin:18px 0 6px;font-weight:700}
+.setup{padding:30px 0}
+.setup h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.setup p{color:var(--mute);margin:10px 0 20px}
+.setup input{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const COL=['#FFB627','#7DD3C0','#FF8FA3','#A5B4FC','#F4A261','#9AE66E'];
+const FAITH={
+hindu:{icon:'ॐ',mark:'ॐ',greet:'॥ श्री गणेशाय नमः ॥',other:'☪ मुस्लिम थीम',disp:"'Yatra One','Bricolage Grotesque',serif",body:"'DM Sans','Noto Sans Devanagari',system-ui,sans-serif",
+ l:{'--bg':'#FBF0DC','--card':'#FFF9EE','--ink':'#3B0F0F','--mute':'#7D5A45','--line':'#EBD3A8','--chip':'#F5E1BD','--acc':'#FF9933','--accT':'#2E0A06','--pos':'#2F7D32','--neg':'#B3261E',
+  '--hero':'radial-gradient(circle at 92% 8%,rgba(255,255,255,.35) 0 34px,transparent 35px),repeating-radial-gradient(circle at 92% 8%,transparent 0 12px,rgba(60,15,15,.14) 13px 14px),linear-gradient(135deg,#FF9933,#E8590C)',
+  '--strip':'repeating-linear-gradient(90deg,#FF9933 0 16px,#8B1A1A 16px 32px,#F2C14E 32px 48px)'},
+ d:{'--bg':'#1C0A07','--card':'#2B1210','--ink':'#FBE9CF','--mute':'#C9A27C','--line':'#4A271C','--chip':'#3A1B14','--acc':'#FF9933','--accT':'#2E0A06','--pos':'#7BD88F','--neg':'#FF8A80',
+  '--hero':'radial-gradient(circle at 92% 8%,rgba(255,255,255,.3) 0 34px,transparent 35px),repeating-radial-gradient(circle at 92% 8%,transparent 0 12px,rgba(60,15,15,.16) 13px 14px),linear-gradient(135deg,#FF9933,#D9480F)',
+  '--strip':'repeating-linear-gradient(90deg,#FF9933 0 16px,#8B1A1A 16px 32px,#F2C14E 32px 48px)'}},
+muslim:{icon:'☪',mark:'☪',greet:'बिस्मिल्लाहिर्रहमानिर्रहीम',other:'ॐ ہندو تھیم',disp:"'Amiri','Tiro Devanagari Hindi',serif",body:"'DM Sans','Noto Sans Devanagari',system-ui,sans-serif",
+ l:{'--bg':'#EAF4EE','--card':'#FFFFFF','--ink':'#0B2A20','--mute':'#4F6E62','--line':'#C8DFD2','--chip':'#D9EBE1','--acc':'#0B6B4F','--accT':'#FFFFFF','--pos':'#0B7A4B','--neg':'#B3261E',
+  '--hero':'repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,rgba(255,255,255,.09) 0 2px,transparent 2px 18px),linear-gradient(135deg,#0B6B4F,#094536)',
+  '--strip':'repeating-linear-gradient(90deg,#0B6B4F 0 16px,#D4AF37 16px 32px)'},
+ d:{'--bg':'#06201A','--card':'#0D2F26','--ink':'#E8F5EE','--mute':'#8FB5A5','--line':'#1B4A3C','--chip':'#14392F','--acc':'#D4AF37','--accT':'#1A1400','--pos':'#4ADE9C','--neg':'#FF8FA3',
+  '--hero':'repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 2px,transparent 2px 18px),linear-gradient(135deg,#E6C25A,#B8922C)',
+  '--strip':'repeating-linear-gradient(90deg,#D4AF37 0 16px,#0B6B4F 16px 32px)'}},
+english:{icon:'🏠',mark:'₹',greet:'Every expense, one place.',disp:"'Bricolage Grotesque',sans-serif",body:"'DM Sans',system-ui,sans-serif",
+ l:{'--bg':'#EDF2F1','--card':'#FFFFFF','--ink':'#0E1A1F','--mute':'#5E6F74','--line':'#D3DDDB','--chip':'#E3EBEA','--acc':'#D9480F','--accT':'#FFFFFF','--pos':'#0B7A4B','--neg':'#C2255C','--hero':'linear-gradient(135deg,#D9480F,#B83A0A)','--strip':'linear-gradient(90deg,#D9480F,#FFB627)'},
+ d:{'--bg':'#0C171B','--card':'#14252B','--ink':'#EAF1F0','--mute':'#8CA2A8','--line':'#233840','--chip':'#1C323A','--acc':'#FFB627','--accT':'#1A1200','--pos':'#4ADE9C','--neg':'#FF7AA8','--hero':'linear-gradient(135deg,#FFB627,#F59F00)','--strip':'linear-gradient(90deg,#FFB627,#D9480F)'}}};
+let cur='english';try{cur=localStorage.getItem('rh_faith')||'english'}catch(e){}
+if(!FAITH[cur])cur='english';
+const F=()=>FAITH[cur];
+function paint(){const r=document.documentElement,dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),f=F(),p=dark?f.d:f.l;
+  for(const k in p)r.style.setProperty(k,p[k]);r.style.setProperty('--disp',f.disp);r.style.setProperty('--body',f.body);r.dir='ltr';r.lang=cur==='english'?'en':'hi';r.style.colorScheme=dark?'dark':'light';r.dataset.faith=cur;try{localStorage.setItem('rh_faith',cur)}catch(e){}}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint)}catch(e){}
+paint();
+const TX={
+hindu:{title:'लेखा-जोखा',hm:m=>m+' का कुल व्यय',hp:'प्रत्येक सदस्य का अंश ≈',who:'किसका कितना योगदान',gave:'दिया',shr:'अंश',get:'प्राप्य',pay:'देय',even:'समान',whom:'कौन किसे देगा',done:'चुकता',left:'शेष',arr:'→',wa:'समूह में भेजें',
+ allEq:'सब समान है। कोई लेन-देन शेष नहीं 🎉',noExp:'इस मास अभी कोई व्यय नहीं। नीचे + दबाएँ।',t1:'लेखा',t2:'व्यय',t3:'कक्ष',fab:'+ व्यय',kh:m=>m+' के व्यय',by:(n,a,k)=>n+' ने दिया · '+(a?'सभी में':k+' में'),emptyK:'अभी कुछ नहीं। + व्यय से पहली प्रविष्टि करें।',
+ rc:'कक्ष संकेत – मित्रों को भेजें',mem:'कक्ष के सदस्य',addm:'+ नया सदस्य',theme:'रात्रि / दिवस',leave:'कक्ष बदलें',reset:'समस्त विवरण मिटाएँ',reset2:'निश्चित? सब कुछ मिट जाएगा',
+ nf:'नया व्यय',what:'क्या क्रय किया?',payer:'किसने धन दिया?',split:'किन-किन में बाँटना है?',note:'टिप्पणी (वैकल्पिक)',noteph:'जैसे: दूध, सिलेंडर',date:'तिथि',save:'सहेजें',cancel:'निरस्त करें',aS:'कम से कम एक सदस्य चुनें',
+ sh1:'कक्ष का लेखा-जोखा,<br>अब बिना झंझट।',sp:'कक्ष में कौन-कौन रहता है? नाम लिखें (4–6 सदस्य)।',ph:i=>'सदस्य '+i+' का नाम',addn:'+ एक और सदस्य',go:'आरंभ करें',aN:'कम से कम 2 नाम लिखें',
+ jt:'अपने कक्ष का संकेत लिखें',jsub:'सभी मित्र यही संकेत लिखेंगे तो सबका विवरण एक साथ दिखेगा। नया कक्ष बनाना हो तो कोई भी संकेत लिखें, जैसे FLAT402।',jph:'कक्ष संकेत',jgo:'भीतर जाएँ',jal:'कम से कम 4 अक्षर का संकेत रखें',ld:'खुल रहा है…',er2:'इंटरनेट या सर्वर में समस्या। पृष्ठ पुनः खोलें।',err1:'समस्या आई:',prev:'‹',next:'›',tot:'कुल व्यय:',thx:'कृपया शीघ्र चुकता करें 🙏',
+ cats:['अन्न-सामग्री','शाक-भाजी','विद्युत','इंटरनेट','रसोई गैस','भाड़ा','स्वच्छता','बाहर भोजन','अन्य'],
+ mn:['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस']},
+muslim:{title:'हिसाब किताब',hm:m=>m+' का कुल ख़र्च',hp:'हर शख़्स का हिस्सा ≈',who:'किसने कितना दिया',gave:'दिया',shr:'हिस्सा',get:'मिलेगा',pay:'देगा',even:'बराबर',whom:'कौन किसको देगा',done:'अदा हो गया',left:'बाक़ी है',arr:'→',wa:'ग्रुप में भेजें',
+ allEq:'सब बराबर है। कोई लेन-देन बाक़ी नहीं 🎉',noExp:'इस महीने अभी कोई ख़र्च नहीं। नीचे + दबाएँ।',t1:'हिसाब',t2:'ख़र्चे',t3:'कमरा',fab:'+ ख़र्च',kh:m=>m+' के ख़र्चे',by:(n,a,k)=>n+' ने दिया · '+(a?'सबमें':k+' में'),emptyK:'अभी कुछ नहीं। + ख़र्च से पहली एंट्री करें।',
+ rc:'कमरे का कोड – दोस्तों को भेजें',mem:'कमरे के साथी',addm:'+ नया साथी',theme:'रात / दिन',leave:'कमरा बदलें',reset:'सारा डेटा मिटाएँ',reset2:'पक्का? सब मिट जाएगा',
+ nf:'नया ख़र्च',what:'क्या ख़रीदा?',payer:'किसने पैसे दिए?',split:'किन-किन में बाँटना है?',note:'नोट (इख़्तियारी)',noteph:'जैसे: दूध, सिलेंडर',date:'तारीख़',save:'महफ़ूज़ करें',cancel:'मंसूख़ करें',aS:'कम से कम एक साथी चुनें',
+ sh1:'कमरे का हिसाब किताब,<br>अब बिना झंझट।',sp:'कमरे में कौन-कौन रहता है? नाम लिखें (4–6 साथी)।',ph:i=>'साथी '+i+' का नाम',addn:'+ एक और साथी',go:'शुरू करें',aN:'कम से कम 2 नाम लिखें',
+ jt:'अपने कमरे का कोड लिखें',jsub:'सब दोस्त यही कोड लिखेंगे तो सबका हिसाब एक साथ दिखेगा। नया कमरा बनाना हो तो कोई भी कोड लिखें, जैसे FLAT402।',jph:'कमरे का कोड',jgo:'अंदर जाएँ',jal:'कम से कम 4 हर्फ़ का कोड रखें',ld:'खुल रहा है…',er2:'इंटरनेट या सर्वर में मसला। सफ़्हा दोबारा खोलें।',err1:'मसला आया:',prev:'‹',next:'›',tot:'कुल ख़र्च:',thx:'बराहे-करम जल्द अदा करें 🙏',
+ cats:['राशन','सब्ज़ी','बिजली','वाई-फ़ाई','गैस','किराया','सफ़ाई','बाहर का खाना','दीगर'],
+ mn:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर']},
+english:{title:'Room Ledger',hm:m=>m+' total spend',hp:"Each person's share ≈",who:'Who paid how much',gave:'paid',shr:'share',get:'gets back',pay:'owes',even:'settled',whom:'Who pays whom',done:'Paid',left:'Pending',arr:'→',wa:'Send to WhatsApp group',
+ allEq:'All square. Nothing to settle 🎉',noExp:'No expenses this month yet. Tap + below.',t1:'Balances',t2:'Expenses',t3:'Room',fab:'+ Expense',kh:m=>m+' expenses',by:(n,a,k)=>n+' paid · '+(a?'split by all':'split '+k+' ways'),emptyK:'Nothing yet. Add the first one with + Expense.',
+ rc:'Room code – share with roommates',mem:'Roommates',addm:'+ Add roommate',theme:'Dark / Light',leave:'Switch room',reset:'Delete all data',reset2:'Sure? Everything will be erased',
+ nf:'New expense',what:'What was it for?',payer:'Who paid?',split:'Split between',note:'Note (optional)',noteph:'e.g. milk, gas cylinder',date:'Date',save:'Save',cancel:'Cancel',aS:'Pick at least one person',
+ sh1:'Room expenses,<br>sorted.',sp:'Who lives in the room? Add names (4–6 people).',ph:i=>'Roommate '+i,addn:'+ Add another',go:'Get started',aN:'Enter at least 2 names',
+ jt:'Enter your room code',jsub:'Everyone enters the same code to share data. To create a new room, type any new code, like FLAT402.',jph:'Room code',jgo:'Enter room',jal:'Use a code with at least 4 characters',ld:'Loading…',er2:'Network or server problem. Reload the page.',err1:'Something went wrong:',prev:'‹',next:'›',tot:'Total:',thx:'Please settle soon 🙏',
+ cats:['Groceries','Veggies','Electricity','WiFi','Gas','Rent','Cleaning','Eating out','Other'],
+ mn:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}};
+const tr=k=>TX[cur][k];
+const catL=k=>{const i=CATS.findIndex(c=>c[1]===k);return i<0?k:TX[cur].cats[i]};
+const CATS=[['🛒','Ration'],['🥬','Sabzi'],['💡','Bijli'],['📶','WiFi'],['🔥','Gas'],['🏠','Kiraya'],['🧹','Safai'],['🍕','Bahar ka'],['✨','Aur']];
+const SB=supabase.createClient('https://yioczwyxhrfajssbqrcx.supabase.co','sb_publishable_SesSKQ-Itj8ImwL2l9OkSA_y14hdowN');
+let S={m:[],e:[],d:{}},ROOM='';
+try{ROOM=localStorage.getItem('rh_room')||''}catch(e){}
+const fail=r=>{if(r&&r.error){alert(tr('err1')+' '+r.error.message);return true}return false};
+async function load(){
+  const q=t=>SB.from(t).select('*').eq('room',ROOM);
+  const [a,b,c]=await Promise.all([q('members'),q('expenses'),q('settled')]);
+  if(a.error||b.error||c.error)throw new Error('load');
+  S.m=a.data.sort((x,y)=>x.id.localeCompare(y.id));
+  S.e=b.data.map(e=>({...e,amt:+e.amt,split:e.split||[]}));
+  S.d={};c.data.forEach(r=>S.d[r.k]=r.done);
+}
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const today=()=>now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+let mon=today().slice(0,7),tab='hisab',form=null,armed=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=x=>'₹'+(Math.round(x*100)/100).toLocaleString('en-IN');
+const nm=id=>{const p=S.m.find(x=>x.id===id);return p?p.name:'?'};
+const ci=id=>COL[S.m.findIndex(x=>x.id===id)%COL.length];
+const av=id=>`<div class="av" style="background:${ci(id)}">${esc(nm(id)[0]||'?').toUpperCase()}</div>`;
+const MN=new Proxy([],{get:(t,i)=>TX[cur].mn[i]});
+const monLabel=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
+const shift=d=>{let y=+mon.slice(0,4),m=+mon.slice(5)+d;if(m>12){m=1;y++}if(m<1){m=12;y--}mon=y+'-'+pad(m);render()};
+
+function calc(){
+  const paid={},share={};S.m.forEach(p=>{paid[p.id]=0;share[p.id]=0});
+  let total=0;
+  S.e.filter(e=>e.date.startsWith(mon)).forEach(e=>{
+    const sp=e.split.filter(id=>id in share);if(!sp.length||!(e.payer in paid))return;
+    total+=e.amt;paid[e.payer]+=e.amt;sp.forEach(id=>share[id]+=e.amt/sp.length);
+  });
+  const bal={};S.m.forEach(p=>bal[p.id]=Math.round((paid[p.id]-share[p.id])*100)/100);
+  const cr=[],db=[];
+  S.m.forEach(p=>{const b=bal[p.id];if(b>0.5)cr.push([p.id,b]);else if(b<-0.5)db.push([p.id,-b])});
+  cr.sort((a,b)=>b[1]-a[1]);db.sort((a,b)=>b[1]-a[1]);
+  const tx=[];let i=0,j=0;
+  while(i<cr.length&&j<db.length){
+    const a=Math.min(cr[i][1],db[j][1]);
+    tx.push({from:db[j][0],to:cr[i][0],amt:Math.round(a)});
+    cr[i][1]-=a;db[j][1]-=a;
+    if(cr[i][1]<0.5)i++;if(db[j][1]<0.5)j++;
+  }
+  return{paid,share,bal,total,tx};
+}
+
+function setup(){
+  $('#app').innerHTML=`<div class="setup"><h1>${tr('sh1')}</h1>
+  <p>${tr('sp')}</p>
+  ${[0,1,2,3].map(i=>`<input class="t" data-n placeholder="${tr('ph')(i+1)}" maxlength="14">`).join('')}
+  <button class="btn alt" id="addn">${tr('addn')}</button>
+  <button class="btn" id="go" style="background:var(--acc);color:var(--accT)">${tr('go')}</button></div>`;
+  $('#addn').onclick=()=>{const n=document.querySelectorAll('[data-n]');if(n.length>=6)return;const i=document.createElement('input');i.className='t';i.dataset.n=1;i.placeholder=tr('ph')(n.length+1);i.maxLength=14;n[n.length-1].after(i);i.focus()};
+  $('#go').onclick=async()=>{
+    const v=[...document.querySelectorAll('[data-n]')].map(i=>i.value.trim()).filter(Boolean);
+    if(v.length<2){alert(tr('aN'));return}
+    const rows=v.map((n,i)=>({id:'p'+Date.now()+i,room:ROOM,name:n}));$('#go').disabled=true;const r=await SB.from('members').insert(rows);if(fail(r)){$('#go').disabled=false;return}await load();render();
+  };
+}
+
+function render(){
+  if(!S.m.length){setup();return}
+  const c=calc();
+  let body='';
+  if(tab==='hisab'){
+    const per=S.m.length?c.total/S.m.length:0;
+    body=`<div class="hero"><span class="wm">${F().mark}</span><small>${tr('hm')(monLabel(mon))}</small><div class="big">${inr(c.total)}</div><p>${tr('hp')} ${inr(per)}</p></div>
+    <h2>${tr('who')}</h2><div class="card">${S.m.map(p=>{const b=c.bal[p.id];return`<div class="row">${av(p.id)}<div class="grow"><b>${esc(p.name)}</b><span>${tr('gave')} ${inr(c.paid[p.id])} · ${tr('shr')} ${inr(c.share[p.id])}</span></div><div class="amt ${b>0.5?'pos':b<-0.5?'neg':''}">${b>0.5?tr('get')+' '+inr(b):b<-0.5?tr('pay')+' '+inr(-b):tr('even')}</div></div>`}).join('')}</div>
+    <h2>${tr('whom')}</h2>${c.tx.length?`<div class="card">${c.tx.map((t,i)=>{const k=mon+'|'+t.from+'|'+t.to+'|'+t.amt,d=S.d[k];return`<label class="pay ${d?'done':''}" style="margin:0;color:var(--ink);font-size:inherit"><input type="checkbox" data-k="${k}" ${d?'checked':''}><div class="grow"><b>${esc(nm(t.from))} ${tr('arr')} ${esc(nm(t.to))}</b><span>${d?tr('done'):tr('left')}</span></div><div class="amt">${inr(t.amt)}</div></label>`}).join('')}</div>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(share(c))}">${tr('wa')}</a>`:`<div class="card"><div class="empty">${c.total?tr('allEq'):tr('noExp')}</div></div>`}`;
+  }else if(tab==='kharcha'){
+    const L=S.e.filter(e=>e.date.startsWith(mon)).sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
+    let last='';
+    body=`<h2>${tr('kh')(monLabel(mon))}</h2>`+(L.length?L.map(e=>{
+      const h=e.date!==last?`<div class="day">${+e.date.slice(8)} ${MN[+e.date.slice(5,7)-1]}</div>`:'';last=e.date;
+      const cat=CATS.find(x=>x[1]===e.cat)||CATS[8];
+      return h+`<div class="card" style="margin-bottom:8px"><div class="row"><div style="font-size:24px">${cat[0]}</div><div class="grow"><b>${esc(e.note||catL(e.cat))}</b><span>${tr('by')(esc(nm(e.payer)),e.split.length===S.m.length,e.split.length)}</span></div><div class="amt">${inr(e.amt)}</div><button class="del" data-del="${e.id}" aria-label="Delete">✕</button></div></div>`}).join(''):`<div class="card"><div class="empty">${tr('emptyK')}</div></div>`);
+  }else{
+    body=`<div class="hero"><small>${tr('rc')}</small><div class="big" style="font-size:34px">${esc(ROOM)}</div></div><h2>${tr('mem')}</h2><div class="card">${S.m.map(p=>`<div class="row">${av(p.id)}<input class="t" data-ren="${p.id}" value="${esc(p.name)}" maxlength="14"></div>`).join('')}</div>
+    ${S.m.length<6?`<button class="btn alt" id="addm">${tr('addm')}</button>`:''}
+    <button class="btn alt" id="theme">${tr('theme')}</button>
+    <button class="btn alt" id="leave">${tr('leave')}</button>
+    <button class="btn alt" id="reset" style="color:var(--neg)">${armed?tr('reset2'):tr('reset')}</button>`;
+  }
+  $('#app').innerHTML=`<div class="wrap" style="padding:0"><div class="strip"></div><div class="top"><span class="greet">${F().greet}</span><div class="seg">${[['hindu','ॐ'],['muslim','☪'],['english','EN']].map(x=>`<button data-f="${x[0]}" class="${cur===x[0]?'on':''}" aria-label="${x[0]}">${x[1]}</button>`).join('')}</div></div><header><h1>${F().icon} ${tr('title')}</h1><div class="mn"><button data-s="-1" aria-label="prev">${tr('prev')}</button><span>${monLabel(mon)}</span><button data-s="1" aria-label="next">${tr('next')}</button></div></header>${body}</div>
+  <button class="fab" id="fab">${tr('fab')}</button>
+  <nav>${[['hisab','🧮',tr('t1')],['kharcha','🧾',tr('t2')],['room','👥',tr('t3')]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</nav>`;
+  bind();
+}
+
+function share(c){let t=`*${tr('title')} – ${monLabel(mon)}*\n${tr('tot')} ${inr(c.total)}\n\n`;c.tx.forEach(x=>t+=`${nm(x.from)} ${tr('arr')} ${nm(x.to)}: ${inr(x.amt)}\n`);return t+'\n'+tr('thx')}
+
+function bind(){
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>shift(+b.dataset.s));
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;armed=false;render()});
+  document.querySelectorAll('[data-k]').forEach(b=>b.onchange=async()=>{S.d[b.dataset.k]=b.checked;render();fail(await SB.from('settled').upsert({room:ROOM,k:b.dataset.k,done:b.checked}))});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const id=b.dataset.del;S.e=S.e.filter(e=>String(e.id)!==id);render();fail(await SB.from('expenses').delete().eq('id',id).eq('room',ROOM))});
+  document.querySelectorAll('[data-ren]').forEach(i=>i.onchange=async()=>{const p=S.m.find(x=>x.id===i.dataset.ren);if(p&&i.value.trim()){p.name=i.value.trim();fail(await SB.from('members').update({name:p.name}).eq('id',p.id).eq('room',ROOM))}});
+  $('#fab').onclick=()=>openForm();
+  const a=$('#addm');if(a)a.onclick=async()=>{const p={id:'p'+Date.now(),room:ROOM,name:'Naya '+(S.m.length+1)};S.m.push(p);render();fail(await SB.from('members').insert(p))};
+  const th=$('#theme');if(th)th.onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';paint()};
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{cur=b.dataset.f;paint();render()});
+  const rs=$('#reset');if(rs)rs.onclick=async()=>{if(!armed){armed=true;render();return}for(const t of['expenses','settled','members'])await SB.from(t).delete().eq('room',ROOM);S={m:[],e:[],d:{}};armed=false;render()};
+  const lv=$('#leave');if(lv)lv.onclick=()=>{try{localStorage.removeItem('rh_room')}catch(e){}location.reload()};
+}
+
+function openForm(){
+  form={amt:'',payer:S.m[0].id,cat:'Ration',split:S.m.map(p=>p.id),note:'',date:today()};
+  paintForm();$('#sheet').classList.add('open');
+}
+function paintForm(){
+  const f=form;
+  $('#panel').innerHTML=`<h2 style="margin:0 0 6px">${tr('nf')}</h2>
+  <div style="display:flex;align-items:baseline;gap:6px"><span class="big" style="font-size:36px;color:var(--mute)">₹</span><input class="amtin" id="fa" inputmode="decimal" placeholder="0" value="${f.amt}"></div>
+  <label>${tr('what')}</label><div class="chips">${CATS.map(c=>`<button class="chip ${f.cat===c[1]?'on':''}" data-c="${c[1]}">${c[0]} ${catL(c[1])}</button>`).join('')}</div>
+  <label>${tr('payer')}</label><div class="chips">${S.m.map(p=>`<button class="chip ${f.payer===p.id?'on':''}" data-p="${p.id}">${esc(p.name)}</button>`).join('')}</div>
+  <label>${tr('split')}</label><div class="chips">${S.m.map(p=>`<button class="chip ${f.split.includes(p.id)?'on':''}" data-sp="${p.id}">${esc(p.name)}</button>`).join('')}</div>
+  <label>${tr('note')}</label><input class="t" id="fn" placeholder="${tr('noteph')}" value="${esc(f.note)}">
+  <label>${tr('date')}</label><input class="t" id="fd" type="date" value="${f.date}">
+  <button class="btn" id="fs" style="background:var(--acc);color:var(--accT)">${tr('save')}</button>
+  <button class="btn alt" id="fx">${tr('cancel')}</button>`;
+  const keep=()=>{f.amt=$('#fa').value;f.note=$('#fn').value;f.date=$('#fd').value||today()};
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{keep();f.cat=b.dataset.c;paintForm()});
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{keep();f.payer=b.dataset.p;paintForm()});
+  document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{keep();const id=b.dataset.sp;f.split=f.split.includes(id)?f.split.filter(x=>x!==id):[...f.split,id];paintForm()});
+  $('#fx').onclick=()=>$('#sheet').classList.remove('open');
+  $('#fs').onclick=async()=>{
+    keep();const a=parseFloat(f.amt);
+    if(!(a>0)){$('#fa').focus();return}
+    if(!f.split.length){alert(tr('aS'));return}
+    const ex={id:'e'+Date.now()+Math.random().toString(36).slice(2,5),room:ROOM,amt:a,payer:f.payer,cat:f.cat,split:f.split,note:f.note.trim(),date:f.date};
+    S.e.push(ex);mon=f.date.slice(0,7);tab='kharcha';$('#sheet').classList.remove('open');render();fail(await SB.from('expenses').insert(ex));
+  };
+}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')e.target.classList.remove('open')};
+function join(){
+  $('#app').innerHTML=`<div class="setup"><h1>${tr('jt')}</h1><p>${tr('jsub')}</p><input class="t" id="rc" placeholder="${tr('jph')}" maxlength="20"><button class="btn" id="rj" style="background:var(--acc);color:var(--accT)">${tr('jgo')}</button></div>`;
+  $('#rj').onclick=()=>{const c=$('#rc').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');if(c.length<4){alert(tr('jal'));return}ROOM=c;try{localStorage.setItem('rh_room',c)}catch(e){}start()};
+}
+let ch=null,tm=null;
+async function start(){
+  if(!ROOM){join();return}
+  $('#app').innerHTML='<div class="empty">'+tr('ld')+'</div>';
+  try{await load()}catch(e){$('#app').innerHTML='<div class="empty">'+tr('er2')+'</div>';return}
+  render();
+  if(ch)SB.removeChannel(ch);
+  ch=SB.channel('rh-'+ROOM).on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(tm);tm=setTimeout(async()=>{try{await load()}catch(e){return}const a=document.activeElement;if(!$('#sheet').classList.contains('open')&&!(a&&a.tagName==='INPUT'))render()},400)}).subscribe();
+}
+start();
+</script>
+</body>
+</html>
